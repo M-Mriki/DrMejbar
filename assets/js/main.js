@@ -3,9 +3,9 @@
   addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
   const secs=[...document.querySelectorAll('main section[id]')];
   const tabOf={top:'top',praticien:'top',soins:'soins',approche:'soins',traitements:'soins',resultats:'cabinet',cabinet:'cabinet',avis:'cabinet','rendez-vous':'rendez-vous',faq:'contact',contact:'contact'};
-  const tabs=[...document.querySelectorAll('.tabbar a')],tops=[...document.querySelectorAll('.top-links a')];
+  const tabs=[...document.querySelectorAll('.tabbar a')],tops=[...document.querySelectorAll('.top-links a')],backToTop=document.getElementById('back-to-top');
   function setActive(id){tabs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+tabOf[id]));tops.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}
-  function update(){let id='top';const y=innerHeight*.4;secs.forEach(s=>{if(s.getBoundingClientRect().top<=y)id=s.id});if(innerHeight+scrollY>=document.body.scrollHeight-4)id='contact';setActive(id)}
+  function update(){let id='top';const y=innerHeight*.4;secs.forEach(s=>{if(s.getBoundingClientRect().top<=y)id=s.id});if(innerHeight+scrollY>=document.body.scrollHeight-4)id='contact';setActive(id);backToTop.classList.toggle('visible',scrollY>400)}
   addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});addEventListener('load',update);update();
   tabs.forEach(a=>a.addEventListener('click',()=>{tabs.forEach(t=>t.classList.toggle('on',t===a))}));
   document.getElementById('yr').textContent=new Date().getFullYear();

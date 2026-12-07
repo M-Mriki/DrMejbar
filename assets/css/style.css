@@ -86,7 +86,7 @@ html:not(.js) .curtain{display:none}
 .tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:100;display:flex;gap:2px;background:var(--forest);color:var(--ivory);border-radius:99px;padding:.35rem;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;text-decoration:none;padding:.4rem 0;border-radius:99px;transition:background .3s,color .3s}
 .tabbar a.on{background:rgba(247,244,237,.16)}.tabbar a.cta{background:var(--brass);color:var(--ink)}
-@media(max-width:991px){body{padding-bottom:96px}.site-nav{padding:.8rem 1rem}}
+@media(max-width:991px){body{padding-bottom:96px}.site-nav{padding:.8rem 1rem}.back-to-top{right:1rem;bottom:108px}}
 .g-sum{display:flex;align-items:baseline;gap:.6rem}.g-sum b{font:400 3rem/1 var(--serif);color:var(--forest)}#g-stars,.stars{color:var(--brass);letter-spacing:2px}.g-sum small{opacity:.7}.quote .stars{display:block;margin-bottom:.4rem}
 
 .gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(150px,18vw,250px);gap:clamp(.5rem,1.2vw,1rem)}
@@ -105,6 +105,9 @@ html:not(.js) .curtain{display:none}
 
 .tabbar a.on{background:var(--ivory);color:var(--forest);font-weight:600}
 .tabbar a.cta.on{background:var(--ivory);color:var(--forest)}
+.back-to-top{position:fixed;right:1.5rem;bottom:1.5rem;z-index:90;width:3.25rem;height:3.25rem;display:grid;place-items:center;border:1px solid var(--forest);border-radius:50%;background:var(--forest);color:var(--ivory);text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,visibility .25s,transform .25s,background .25s,color .25s}
+.back-to-top.visible{opacity:1;visibility:visible;transform:none}
+.back-to-top:hover{background:var(--ivory);color:var(--forest)}
 
 .steps{list-style:none;padding:0;margin:4rem 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;position:relative}
 .step{position:relative;padding-top:1.2rem}
