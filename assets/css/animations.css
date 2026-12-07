@@ -1,0 +1,8 @@
+@keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
+.js [data-hero="line"]{transform:translateY(110%)}
+.js [data-hero="fade"],.js [data-stagger]>*{opacity:0}
+.js [data-reveal-img]{clip-path:inset(0 0 100% 0)}
+.js .manifesto .w{opacity:.15}
+.no-gsap [data-hero],.no-gsap [data-stagger]>*,.no-gsap .manifesto .w{opacity:1!important;transform:none!important}
+.no-gsap [data-reveal-img]{clip-path:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}.js [data-hero="line"]{transform:none}.js [data-hero="fade"],.js [data-stagger]>*,.js .manifesto .w{opacity:1}.js [data-reveal-img]{clip-path:none}.curtain{display:none}}
